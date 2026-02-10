@@ -42,14 +42,16 @@ export async function processImageOCR(
 
         const processingTime = Date.now() - startTime;
 
+        const ocrData = result.data as any; // Type assertion for Tesseract result
+
         return {
             success: true,
             data: {
-                text: result.data.text,
-                confidence: result.data.confidence,
-                blocks: result.data.blocks,
-                words: result.data.words,
-                lines: result.data.lines,
+                text: ocrData.text || '',
+                confidence: ocrData.confidence || 0,
+                blocks: ocrData.blocks || undefined,
+                words: ocrData.words || undefined,
+                lines: ocrData.lines || undefined,
             },
             metadata: {
                 fileName: file.name,
